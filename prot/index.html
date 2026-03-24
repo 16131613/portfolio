@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Pushpender</title>
+        <link rel="shortcut icon" href="mypic.png" type="image/x-icon">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.css">
+        <link rel="stylesheet" href="style.css" />
+        <style>
+            @font-face {
+    font-family: "Regular";
+    src: url(./Assets/Fonts/Golos_UI_Regular/Golos_UI_Regular.woff2);
+}
+
+@font-face {
+    font-family: "Medium";
+    src: url(./Assets/Fonts/Golos_Medium/Golos_Medium.woff2);
+}
+
+@font-face {
+    font-family: "Bold";
+    src: url(./Assets/Fonts/Golos_Bold/Golos_Bold.woff2);
+}
+
+:root {
+    --background-color: black;
+    --primary-color: #efefef;
+    --secondary-color: #d5cdc4;
+    --border-color: #9c9393;
+    --hover-color: #efefefed;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Regular", "sans-serif";
+}
+
+*::selection {
+    background-color: var(--primary-color);
+    color: var(--background-color);
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+}
+
+.cursor{
+    position: fixed;
+    width: 15px;
+    height: 15px;
+    
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    z-index: 9999;
+    pointer-events: none;
+    mix-blend-mode: difference;
+
+    scale: 0;
+}
+
+.loader{
+    width: 100%;
+    height: 100vh;
+    background-color: var(--background-color);
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;    
+}
+
+.loader h3{
+    color: var(--primary-color);
+    font-size: 2vw;
+    font-weight: 300;
+}
+
+#main {
+    width: 100%;
+    background-color: var(--background-color);
+    color: var(--primary-color);
+    padding: 0 4vw;
+}
+/* Page 1 */
+
+#page1 {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+}
+
+nav {
+    width: 100%;
+    padding: 1.8vw 0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h3 {
+    font-size: 1.8vw;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.btn{
+    width: 5.5vw;
+    height: 5.5vw;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    color: var(--background-color);
+
+    border: none;
+    font-size: 1vw;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition: transform .1s;
+}
+
+.btn:hover{
+    background-color: var(--hover-color);
+}
+
+
+#page1 .title {
+    margin-top: 6vw;
+}
+
+#page1 .title h1 {
+    font-family: "Bold", "sans-serif";
+    font-size: 9vw;
+    font-weight: 600;
+    line-height: 0.9;
+    text-transform: uppercase;
+}
+
+.title .title2 {
+    margin-left: 8vw;
+}
+
+
+.bounding {
+    width: fit-content;
+    overflow: hidden;
+}
+
+.bounding .boundingelem{
+    transform: translateY(100%);
+}
+
+.scroller {
+    position: absolute;
+    bottom: 4%;
+    right: 0;
+
+    width: 10.5vw;
+    color: var(--secondary-color);
+    /* background-color: red; */
+
+    display: flex;
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+.scroller h5 {
+    font-size: 1.1vw;
+    font-weight: 300;
+    text-transform: uppercase;
+}
+
+.scroller img {
+    animation: rotation 3s linear infinite;
+}
+
+@keyframes rotation {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* PAGE 2 */
+
+#page2 {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 65%;
+    margin-left: 35%;
+    margin-top: 4vw;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1vw;
+}
+
+.container .sub-text {
+    font-size: 0.8vw;
+    font-weight: 300;
+    color: var(--secondary-color);
+}
+
+.container .sub-heading {
+    font-size: 4.4vw;
+    font-weight: 300;
+    margin-bottom: 8vw;
+
+    margin-left: -6px;
+}
+
+.container-box {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2%;
+}
+
+.box {
+    display: flex;
+    width: 45%;
+    align-items: flex-start;
+    margin-bottom: 3vw;
+    justify-content: space-between;
+}
+
+.text h5 {
+    font-size: 1.3vw;
+    font-family: "Bold", "sans-serif";
+    font-weight: 300;
+    text-transform: capitalize;
+    margin-bottom: 1vw;
+}
+
+.text h6 {
+    font-size: 1vw;
+    font-weight: 300;
+    color: var(--secondary-color);
+    margin-bottom: 0.4vw;
+}
+
+.image-box img {
+    width: 4vw;
+    object-fit: cover;
+}
+
+/* page3 */
+#page3 {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    padding-top: 4vw;
+}
+
+.page3-title {
+    display: flex;
+    gap: 1.5vw;
+    align-items: center;
+    margin-bottom: 5vw;
+}
+
+.page3-title h5 {
+    font-size: 1vw;
+    font-weight: 100;
+    text-transform: uppercase;
+}
+
+.page3-title img {
+    width: 1.5vw;
+    animation: rotation 3s linear infinite;
+}
+
+.projects {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+#page3 .projects a{
+    text-decoration: none;
+    color: var(--primary-color);
+    cursor: auto;
+}
+
+.elem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 2px solid var(--secondary-color);
+    padding: 2.2vw 0;
+
+    position: relative;
+}
+
+.elem h2 {
+    font-size: 3.8vw;
+    font-weight: 300;
+    font-family: "Bold", "sans-serif";
+}
+
+.elem h5 {
+    font-weight: 100;
+    font-size: 1.1vw;
+    color: var(--secondary-color);
+}
+
+.projects .elem img {
+    position: absolute;
+
+    width: 24vw;
+    object-fit: cover;
+    object-position: center;
+    z-index: 9999;
+
+    opacity: 0;
+    pointer-events: none;
+    height: 200%;
+    transform: translate(-50%, -50%);
+}
+
+.last-elem {
+    border-bottom: 2px solid var(--secondary-color);
+}
+
+/* page4 */
+#page4 {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    /* border-top: 2px solid red; */
+
+    padding-top: 18vw;
+}
+
+.page4-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2vw 0;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.description {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.description .left {
+    width: 55%;
+}
+
+.description h5 > img {
+    width: 90px;
+    margin-bottom: -20px;
+}
+
+.description h5 {
+    font-size: 4.7vw;
+    font-weight: 100;
+    margin-bottom: 3vw;
+}
+
+.more-width{
+    width: 9vw;
+    height: 9vw;
+    font-size: 1.1vw;
+    font-weight: 600;
+}
+
+.page4-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 3vw;
+}
+
+.page4-bottom-left h6 {
+    font-size: 0.9vw;
+    font-weight: 300;
+    color: var(--secondary-color);
+    text-transform: uppercase;
+    margin-bottom: 0.9vw;
+}
+
+.page4-bottom-left h5 {
+    font-size: 1.1vw;
+    font-weight: 300;
+}
+
+.page4-bottom-right .socials {
+    display: flex;
+    gap: 5vw;
+}
+
+.page4-bottom-right h6 {
+    font-size: 0.9vw;
+    font-weight: 300;
+    color: var(--secondary-color);
+    text-transform: uppercase;
+    margin-bottom: 0.9vw;
+}
+
+.socials a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+.socials a:hover {
+    color: var(--hover-color);
+}
+
+
+
+/* Responsive for Tab*/
+
+@media screen and (max-width: 768px) {
+    
+.loader h3{
+    color: var(--primary-color);
+    font-size: 8vw;
+    font-weight: 300;
+}
+    .cursor{
+        display: none;
+    }
+    #page1 {
+        height: 100vh;
+    }
+    #page1 nav {
+        padding: 5vw 0;
+    }
+    #page1 nav h3 {
+        font-size: 4.5vw;
+    }
+
+    .btn {
+        width: 14vw;
+        height: 14vw;
+        font-weight: 300;
+        font-size: 2vw;
+    }
+
+    .more-width{
+        width: 18vw;
+        height: 5vw;
+        
+        font-size: 2vw;
+        font-weight: 300;
+        border-radius: 30px;
+    }
+
+    #page1 .title {
+        position: absolute;
+        top: 40%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+    #page1 .title h1 {
+        font-size: 15vw;
+        line-height: 1.1;
+    }
+
+    .scroller {
+        width: 20vw;
+    }
+    .scroller h5 {
+        font-size: 2vw;
+    }
+    .scroller img {
+        width: 4vw;
+    }
+
+    /* page 2 */
+
+    #page2 {
+        width: 100%;
+        height: 100vh;
+        display: block;
+    }
+
+    .container {
+        width: 100%;
+        height: 100%;
+        margin-top: 0;
+        margin-left: 0;
+        padding-top: 6vw;
+    }
+
+    .container-box {
+        display: flex;
+        justify-content: space-between;
+        flex-direction: column;
+        flex-wrap: wrap;
+        gap: 2%;
+    }
+
+    .container .sub-text {
+        font-size: 1vh;
+        font-weight: 300;
+        margin-bottom: 4vw;
+    }
+
+    .container .sub-heading {
+        font-size: 9vw;
+        font-weight: 300;
+        margin-bottom: 4vw;
+        margin-left: -3px;
+    }
+
+    .container-box {
+        justify-content: space-between;
+        flex-direction: column;
+        gap: 4vw;
+    }
+
+    .box {
+        display: flex;
+        width: 100%;
+        align-items: flex-start;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .text h5 {
+        font-size: 4vw;
+        font-family: "Bold", "sans-serif";
+        font-weight: 300;
+        text-transform: capitalize;
+        margin-bottom: 1vw;
+    }
+
+    .text h6 {
+        font-size: 3vw;
+        font-weight: 300;
+        color: var(--secondary-color);
+        margin-bottom: 0.4vw;
+    }
+
+    .image-box img {
+        width: 14vw;
+        object-fit: cover;
+    }
+    /* page 3 */
+    #page3 {
+        height: 100vh;
+        padding-top: 10vw;
+    }
+    .page3-title {
+        gap: 5vw;
+        margin-bottom: 12vw;
+    }
+
+    .page3-title h5 {
+        font-size: 4vw;
+        font-weight: 100;
+        text-transform: uppercase;
+    }
+
+    .page3-title img {
+        width: 5vw;
+    }
+
+    .elem {
+        align-items: flex-start;
+        flex-direction: column;
+        border-top: 2px solid var(--secondary-color);
+        padding: 6vw 0;
+        gap: 1vw;
+
+        position: relative;
+    }
+
+    .elem h2 {
+        font-size: 6vw;
+        font-weight: 300;
+        font-family: "Bold", "sans-serif";
+    }
+
+    .elem h5 {
+        font-weight: 100;
+        font-size: 2vw;
+        color: var(--secondary-color);
+    }
+
+    .projects .elem img {
+        display: none;
+    }
+    /* page4 */
+    #page4 {
+        height: 80vh;
+        position: relative;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding-bottom: 5vw;
+    }
+
+    .page4-top {
+        display: flex;
+        padding-top: 5vw ;
+        border-bottom: 2px solid var(--border-color);
+    }
+
+    .description {
+        flex-direction: column;
+        margin-bottom: 12vw;
+    }
+
+    .description .left {
+        width: 100%;
+    }
+
+    .description h5 > img {
+        width: 50px;
+        margin-bottom: -10px;
+    }
+
+    .description h5 {
+        font-size: 8vw;
+        font-weight: 100;
+        margin-bottom: 11vw;
+    }
+
+    .description .right button {
+        width: 30vw;
+        height: 8vw;
+        border-radius: 20px;
+        background-color: var(--primary-color);
+
+        border: none;
+        font-size: 2vw;
+        font-weight: 600;
+    }
+
+    .page4-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 5vw;
+    }
+
+    .page4-bottom-left h6 {
+        font-size: 2vw;
+        text-transform: uppercase;
+        margin-bottom: 0.9vw;
+    }
+
+    .page4-bottom-left h5 {
+        font-size: 3vw;
+        font-weight: 300;
+    }
+
+    .page4-bottom-right .socials {
+        display: flex;
+        gap: 5vw;
+    }
+
+    .page4-bottom-right h6 {
+        font-size: 2vw;
+        font-weight: 300;
+        color: var(--secondary-color);
+        text-transform: uppercase;
+        margin-bottom: 0.9vw;
+    }
+
+    .socials a {
+        font-size: 3vw;
+        text-decoration: none;
+        color: var(--primary-color);
+    }
+}
+
+/* Responsive for Mobile */
+
+@media screen and (max-width: 480px) {
+
+    .cursor{
+        display: none;
+    }
+    
+    .container {
+        padding-top: 8vw;
+    }
+
+    .container .sub-heading {
+        font-size: 9vw;
+        font-weight: 300;
+        margin-bottom: 12vw;
+        margin-left: -3px;
+    }
+
+    .container-box {
+        gap: 13vw;
+    }
+
+    .text h5 {
+        font-size: 4vw;
+        font-family: "Bold", "sans-serif";
+        font-weight: 300;
+        text-transform: capitalize;
+        margin-bottom: 3vw;
+    }
+
+    .text h6 {
+        font-size: 3vw;
+        margin-bottom: 1vw;
+    }
+
+    /* page3 */
+    #page3 {
+        height: 85vh;
+        padding-top: 10vw;
+    }
+    .page3-title {
+        gap: 5vw;
+        margin-bottom: 12vw;
+    }
+
+    .page3-title h5 {
+        font-size: 5vw;
+        font-weight: 100;
+        text-transform: uppercase;
+    }
+
+    .page3-title img {
+        width: 5vw;
+
+    }
+
+    .elem {
+        align-items: flex-start;
+        flex-direction: column;
+        border-top: 2px solid var(--secondary-color);
+        padding: 6vw 0;
+        gap: 2vw;
+
+        position: relative;
+    }
+
+    .elem h2 {
+        font-size: 10vw;
+        font-weight: 300;
+        font-family: "Bold", "sans-serif";
+    }
+
+    .elem h5 {
+        font-weight: 100;
+        font-size: 2.5vw;
+        color: var(--secondary-color);
+    }
+
+    .projects a .elem img {
+        display: none;
+    }
+
+    /* page4 */
+    #page4 {
+        height: 55vh;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .page4-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 10vw;
+    }
+
+    .description {
+        flex-direction: column;
+        margin-bottom: 12vw;
+    }
+
+    .description .left {
+        width: 100%;
+    }
+
+    .description h5 > img {
+        width: 50px;
+        margin-bottom: -10px;
+    }
+
+    .description h5 {
+        font-size: 8vw;
+        font-weight: 100;
+        margin-bottom: 11vw;
+    }
+
+    .description .right button {
+        width: 30vw;
+        height: 8vw;
+        border-radius: 20px;
+        background-color: var(--primary-color);
+
+        border: none;
+        font-size: 2vw;
+        font-weight: 600;
+    }
+
+    .page4-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 5vw;
+    }
+
+    .page4-bottom-left h6 {
+        font-size: 2vw;
+        text-transform: uppercase;
+        margin-bottom: 0.9vw;
+    }
+
+    .page4-bottom-left h5 {
+        font-size: 3vw;
+        font-weight: 300;
+    }
+
+    .page4-bottom-right .socials {
+        display: flex;
+        gap: 5vw;
+    }
+
+    .page4-bottom-right h6 {
+        font-size: 2vw;
+        font-weight: 300;
+        color: var(--secondary-color);
+        text-transform: uppercase;
+        margin-bottom: 0.9vw;
+    }
+
+    .socials a {
+        font-size: 3vw;
+        text-decoration: none;
+        color: var(--primary-color);
+    }
+}
+
+        </style>
+    </head>
+    <body>
+        <div class="loader">
+            <h3>Pushpender</h3>
+        </div>
+        <div class="cursor"></div>
+        <div id="main">
+            <div id="page1">
+                <nav>
+                    <h3 class="nav-heading">Pushpender</h3>
+                    <a href="c:\Users\Dell\OneDrive\Desktop\shivratri coding\bca cv.pdf" target="_blank" class="btn">Resume</a>
+                </nav>
+                <div class="title">
+                    <div class="bounding">
+                        <h1 style="color: red;" class="title1 boundingelem ">FullStack</h1>
+                    </div>
+                    <div class="bounding">
+                        <h1 class="title2 boundingelem">Developer</h1>
+                    </div>
+                </div>
+                <div class="scroller">
+                    <h5>Scroll Down</h5>
+                    <img src="https://priyanshu10.netlify.app/Assets/Images/asterisk.svg" alt="" />
+                </div>
+            </div>
+            <div id="page2">
+                <div class="container">
+                    <h6 class="sub-text">Area of Experties</h6>
+                    <h4 class="sub-heading">FullStack Developer</h4>
+                    <div class="container-box">
+                        <div class="box">
+                            <div class="text">
+                                <h5>01 Expertise in Web Development</h5>
+                                <h6>Next.js / React.js</h6>
+                <h6>Tailwind CSS / Bootstrap </h6>
+                <h6>Node / Express</h6>
+                <h6>Mongodb / My Sql </h6>
+                            </div>
+                            <div class="image-box">
+                                <img
+                                    src="https://priyanshu10.netlify.app/Assets/Images/pyramid1.svg"
+                                    alt=""
+                                />
+                            </div>
+                        </div>
+                        <div class="box">
+                            <div class="text">
+                                <h5>02 Crafting Interactive Experiences</h5>
+                <h6>Framer Motion</h6>
+                <h6>GSAP</h6>
+                <h6>Locomotive Js</h6>
+                <h6>ScrollTrigger / AOS</h6>
+                            </div>
+                            <div class="image-box">
+                                <img src="https://priyanshu10.netlify.app/Assets/Images/box-1.svg" alt="" />
+                            </div>
+                        </div>
+                        <div class="box">
+                            <div class="text">
+                                <h5>03 Collaborative Code Journey</h5>
+                <h6>Git</h6>
+                <h6>Github</h6>
+                <h6>Netlify / Vercel / Render</h6>
+                <h6>AWS / Godaddy</h6>
+                            </div>
+                            <div class="image-box">
+                                <img src="https://priyanshu10.netlify.app/Assets/Images/pyramid.svg" alt="" />
+                            </div>
+                        </div>
+                        <div class="box">
+                            <div class="text">
+                                <h5>04 Cloud and Databases</h5>
+                <h6>MongoDb / MySql </h6>
+                <h6>Prisma / Convex </h6>
+                <h6>Appwrite / Firebase </h6>
+                            </div>
+                            <div class="image-box">
+                                <img
+                                    src="https://priyanshu10.netlify.app/Assets/Images/cube-box.svg"
+                                    alt=""
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="page3">
+                <div class="page3-title">
+                    <img src="https://priyanshu10.netlify.app/Assets/Images/asterisk.svg" alt="" />
+                    <h5>Selected Projects</h5>
+                </div>
+                <div class="projects">
+                    <a target="_blank" href="https://p-sproject16.netlify.app">
+                        <div class="elem">
+                            <img
+                                src="c:\Users\Dell\OneDrive\Desktop\shivratri coding\Screenshot 2026-03-22 221637.png"
+                                alt=""
+                            />
+                            <h2>Happy Birthday website</h2>
+                           
+                            <h5>HTML,CSS AND JAVASRCIPT</h5>
+                        </div>
+                    </a>
+                    <a target="_blank" href="https://paaytmclone1626.netlify.app">
+                        <div class="elem">
+                            <img
+                                src="c:\Users\Dell\OneDrive\Desktop\shivratri coding\Screenshot 2026-03-22 220327.png"
+                                alt=""
+                            />
+                            <h2>Paytm Clone</h2>
+                            <h5>HTML,CSS AND JAVASRCIPT</h5>
+                        </div>
+                    </a>
+                    <a target="_blank" href="freechargeclone.netlify.app">
+                        <div class="elem">
+                            <img
+                                src="c:\Users\Dell\OneDrive\Desktop\shivratri coding\Screenshot 2026-03-22 222036.png"
+                                alt=""
+                            />
+                            <h2>FreeCharge Clone</h2>
+                            <h5>HTML,CSS AND JAVASRCIPT</h5>
+                        </div>
+                    </a>
+                    <a target="_blank" href="bookissued.netlify.app">
+                        <div class="elem last-elem">
+                            <img
+                                src="c:\Users\Dell\OneDrive\Desktop\shivratri coding\Screenshot 2026-03-22 222225.png"
+                                alt=""
+                            />
+                            <h2>Book Issue System </h2>
+                            <h5>HTML,CSS AND JAVASRCIPT</h5>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div id="page4">
+                <div class="page4-top">
+                    <div class="description">
+                        <div class="left">
+                            <h5>
+                                <img style="border-radius: 120px;" src="https://lh3.googleusercontent.com/a/ACg8ocIhKrPKoULUJUoM_nvxFf0Eq6XbuI7wQGFyY6el6_Fw1XUJ-iCz=s360-c-no" alt="" />
+                                Interested in collaborating on scalable projects or exploring 
+                                new technical ideas together.
+                            </h5>
+                        </div>
+                        <div class="right">
+                            <!-- <button>Get in touch</button> -->
+                            <a href="mailto:piyushshekhawat16@gmail.com" class="btn more-width">Get in touch</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="page4-bottom">
+                    <div class="page4-bottom-left">
+                        <h6>Version</h6>
+                        <h5>2026 &#169; Edition</h5>
+                    </div>
+                    <div class="page4-bottom-right">
+                        <h6>Socials</h6>
+                        <div class="socials">
+                            <a target="_blank" href="https://github.com/16131613?tab=overview&from=2025-12-01&to=2025-12-31">Github</a>
+                            <a target="_blank" href="https://www.linkedin.com/in/pushpender-shekhawat-519bb22a2?utm_source=share_via&utm_content=profile&utm_medium=member_android">Linkdien</a>
+                            <a target="_blank" href="tel:+918826155879">Contact No.</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- locomotive cdn -->
+        <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.js"></script>
+        <!-- gsap cdn -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js" integrity="sha512-EZI2cBcGPnmR89wTgVnN3602Yyi7muWo8y1B3a8WmIv1J9tYG+udH4LvmYjLiGp37yHB7FfaPBo8ly178m9g4Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <!-- ScrollTrigger Cdn -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js" integrity="sha512-OzC82YiH3UmMMs6Ydd9f2i7mS+UFL5f977iIoJ6oy07AJT+ePds9QOEtqXztSH29Nzua59fYS36knmMcv79GOg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <!-- custom js -->
+        <script>
+
+            let cursor = document.querySelector(".cursor");
+let main = document.querySelector("#main");
+
+const gsapAndScrollTriggerTogether = () => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const locoScroll = new LocomotiveScroll({
+        el: document.querySelector("#main"),
+        smooth: true,
+
+        tablet: { smooth: true },
+
+        smartphone: { smooth: true },
+    });
+    locoScroll.on("scroll", ScrollTrigger.update);
+
+    ScrollTrigger.scrollerProxy("#main", {
+        scrollTop(value) {
+            return arguments.length
+                ? locoScroll.scrollTo(value, 0, 0)
+                : locoScroll.scroll.instance.scroll.y;
+        },
+        getBoundingClientRect() {
+            return {
+                top: 0,
+                left: 0,
+                width: window.innerWidth,
+                height: window.innerHeight,
+            };
+        },
+    });
+
+    ScrollTrigger.addEventListener("refresh", () => locoScroll.update());
+
+    ScrollTrigger.refresh();
+};
+
+gsapAndScrollTriggerTogether();
+
+// Cursor Follower
+
+const cursorFollower = () => {
+    main.addEventListener("mousemove", (event) => {
+        gsap.to(cursor, {
+            x: event.clientX,
+            y: event.clientY,
+        });
+    });
+
+    main.addEventListener("mouseenter", () => {
+        gsap.to(cursor, {
+            opacity: 1,
+            scale: 1,
+        });
+    });
+
+    main.addEventListener("mouseleave", () => {
+        gsap.to(cursor, {
+            opacity: 0,
+            scale: 0,
+        });
+    });
+};
+
+cursorFollower();
+
+// Magnet Button
+
+const magnetButton = () => {
+    document.querySelectorAll(".btn").forEach((btn) => {
+        btn.addEventListener("mousemove", (event) => {
+            let x = event.offsetX;
+            let y = event.offsetY;
+
+            let btnWidth = btn.clientWidth;
+            let btnHeight = btn.clientHeight;
+
+            let transX = x - btnWidth / 2;
+            let transY = y - btnHeight / 2;
+
+            gsap.to(btn, {
+                x: transX / 2,
+                y: transY / 2,
+            });
+        });
+
+        btn.addEventListener("mouseleave", () => {
+            gsap.to(btn, {
+                x: 0,
+                y: 0,
+            });
+        });
+    });
+};
+
+magnetButton();
+
+// Loader Animation
+
+const loaderAnimation = () => {
+    const tl = gsap.timeline();
+
+    tl.from(".loader h3", {
+        x: 40,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.1,
+    });
+
+    tl.to(".loader h3", {
+        opacity: 0,
+        x: -10,
+        duration: 1,
+        stagger: 0.1,
+    });
+
+    tl.to(".loader", {
+        opacity: 0,
+    });
+
+    tl.to(".loader", {
+        display: "none",
+    });
+
+    // nav animation
+    tl.from("nav", {
+        y: -200,
+        duration: 1,
+        delay: -0.5,
+        stagger: 0.2,
+    });
+
+    // text animation
+    tl.to(".boundingelem", {
+        y: 0,
+        duration: 2,
+        ease: Expo.easeInOut,
+        delay: -1,
+        stagger: 0.2,
+    });
+
+    tl.from(".scroller", {
+        y: 20,
+        opacity: 0,
+        duration: 2,
+        ease: Expo.easeInOut,
+        delay: -1.5,
+    });
+};
+
+loaderAnimation();
+
+// Page3 Animation
+
+const page3Animation = () => {
+    let viewport = main.offsetWidth;
+    let tablet = 768;
+
+    document.querySelectorAll(".elem").forEach((elem) => {
+        let diff = 0;
+        let rotate = 0;
+
+        elem.addEventListener("mousemove", function (event) {
+            let difference = event.clientY - elem.getBoundingClientRect().top;
+
+            diff = event.clientX - rotate;
+            rotate = event.clientX;
+
+            gsap.to(elem.querySelector("img"), {
+                opacity: 1,
+                ease: Power3,
+                top: difference,
+                left: event.clientX,
+                rotate: gsap.utils.clamp(-20, 20, diff * 0.5),
+            });
+
+            if (viewport > tablet) {
+                gsap.to(cursor, {
+                    width: 100,
+                    height: 100,
+                    innerHTML: "View Project",
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    backgroundColor: "#d5cdc4",
+                    color: "#111414",
+                    mixBlendMode: "normal",
+                });
+            }
+        });
+        elem.addEventListener("mouseleave", function (event) {
+            gsap.to(elem.querySelector("img"), {
+                opacity: 0,
+                duration: 0.5,
+                ease: Power3,
+            });
+
+            gsap.to(cursor, {
+                width: 15,
+                height: 15,
+                innerHTML: "",
+                mixBlendMode: "difference",
+                backgroundColor: "#efefef",
+            });
+        });
+    });
+};
+
+page3Animation();
+
+// Fading Animation
+
+const fadingAnimationPage1 = () => {
+    let tl1 = gsap.timeline({
+        scrollTrigger: {
+            trigger: "#page1",
+            scroller: "#main",
+            scrub: 3,
+            start: "top 10%",
+            end: "bottom 30%",
+        },
+    });
+
+    tl1.to("#page1", {
+        y: 100,
+        opacity: 0,
+        duration: 1,
+        ease: "power1.inOut",
+        stagger: 0.2,
+    });
+};
+
+fadingAnimationPage1();
+
+const fadingAnimationPage2 = () => {
+    let tl = gsap.timeline({
+        scrollTrigger: {
+            trigger: "#page2",
+            scroller: "#main",
+            scrub: 3,
+            start: "top 90%",
+            end: "bottom 100%",
+        },
+    });
+
+    tl.from("#page2", {
+        y: 100,
+        opacity: 0,
+        duration: 1,
+        ease: "power1.inOut",
+        stagger: 0.2,
+    });
+};
+
+fadingAnimationPage2();
+
+const fadingAnimationPage3 = () => {
+    const tl2 = gsap.timeline({
+        scrollTrigger: {
+            trigger: "#page3",
+            scroller: "#main",
+            scrub: 3,
+            start: "top 90%",
+            end: "bottom 100%",
+        },
+    });
+
+    tl2.from("#page3", {
+        y: 100,
+        opacity: 0,
+        duration: 1,
+        ease: "power1.inOut",
+        stagger: 2,
+        duration: 2,
+    });
+};
+
+fadingAnimationPage3();
+
+const fadingAnimationPage4 = () => {
+    const tl3 = gsap.timeline({
+        scrollTrigger: {
+            trigger: "#page4",
+            scroller: "#main",
+            scrub: 3,
+            start: "top 90%",
+            end: "bottom 100%",
+        },
+    });
+
+    tl3.from("#page4", {
+        y: 100,
+        opacity: 0,
+        duration: 1,
+        ease: "power1.inOut",
+        stagger: 2,
+        duration: 2,
+    });
+};
+
+fadingAnimationPage4();
+
+        </script>
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+
+    </body>
+</html>
